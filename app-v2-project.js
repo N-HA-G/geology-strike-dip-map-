@@ -2,10 +2,10 @@ function buildProjectState(){
   const c=map.getCenter();
   return {
     appName:"geology-strike-dip-map",
-    version:"0.28.0",
+    version:"0.27.1",
     savedAt:new Date().toISOString(),
     mapState:{center:[c.lat,c.lng],zoom:map.getZoom(),baseLayerName:currentBaseLayerName},
-    displayState:{showPointId,pointIdDistancePx,pointIdStyle,showDipValue,showStrikeValue,useCorrectedValues,symbolScalePercent,autoDeclutterEnabled,declutterGapPx,showLineLabels},
+    displayState:{recordMode:recordMode.value,recordWidth:Number(recordWidth.value),recordKey:recordKey.checked,showPointId,pointIdDistancePx,pointIdStyle,showDipValue,showStrikeValue,useCorrectedValues,symbolScalePercent,autoDeclutterEnabled,declutterGapPx,showLineLabels},
     declinationState:{signed:globalDeclinationSigned,direction:declinationDirectionInput.value,value:Number(declinationValueInput.value)||0},
     exportState:{
       ...getExportSettings(),
@@ -54,6 +54,9 @@ function applyProjectState(state){
   redrawAllGpxTracks();
 
   const d=state.displayState||{};
+  recordMode.value=["band","symbol","none"].includes(d.recordMode)?d.recordMode:"symbol";
+  recordWidth.value=String(d.recordWidth??14);
+  recordKey.checked=d.recordKey!==false;
   showPointIdInput.checked=d.showPointId!==false;
   pointIdDistanceInput.value=String(d.pointIdDistancePx??31);
   pointIdStyleInput.value=d.pointIdStyle||"plain";

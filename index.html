@@ -24,9 +24,9 @@
 <header>
   <div>
     <h1>走向・傾斜マップ</h1>
-    <p>フィールド調査・印刷・QGIS連携用</p>
+    <p>ルートマップ・露頭の観察記録・QGIS連携用</p>
   </div>
-  <div class="version">v0.27</div>
+  <div class="version">v0.27.1</div>
 </header>
 
 <main>
@@ -78,6 +78,16 @@
         <label class="checkbox-control"><input id="showStrikeValue" type="checkbox"><span>走向値を表示</span></label>
         <label class="checkbox-control"><input id="useCorrectedValues" type="checkbox" checked><span>偏角補正後の方位を地図表示に使用</span></label>
         <label class="inline-control"><span>マークの大きさ</span><input id="symbolSize" type="range" min="50" max="220" step="10" value="100"><output id="symbolSizeValue">100％</output></label>
+        <label>色区分の表示方法
+          <select id="recordMode">
+            <option value="band">走向線の周囲を着色（ルートマップ）</option>
+            <option value="symbol">記号自体を着色（従来方式）</option>
+            <option value="none">着色なし</option>
+          </select>
+        </label>
+        <label class="inline-control"><span>着色帯の幅</span><input id="recordWidth" type="range" min="4" max="30" value="14"><output id="recordWidthValue" for="recordWidth">14 px</output></label>
+        <label class="checkbox-control"><input type="checkbox" id="recordKey" checked><span>観察記録の凡例を表示</span></label>
+        <p class="help">「色分け定義」で色を追加し，地点の「色区分」に指定します．標準区分は帯なしです．幅はマーク100％時の表示幅で，層厚を示しません．</p>
         <label class="checkbox-control"><input id="autoDeclutter" type="checkbox" checked><span>重なりを自動回避</span></label>
         <label class="inline-control"><span>記号間の余白</span><input id="declutterGap" type="range" min="0" max="50" step="2" value="8"><output id="declutterGapValue">8 px</output></label>
         <p class="help">重なり回避時も実測座標は変更せず，記号だけをずらして補助線を表示します．</p>
@@ -161,7 +171,7 @@
       <section class="subpanel color-area">
         <h3>色分け定義</h3>
         <div class="color-definition-add">
-          <label>色区分名<input id="newColorName" type="text" placeholder="例．層理面，亀裂，ベイン"></label>
+          <label>色区分名<input id="newColorName" type="text" placeholder="例．シルト岩，砂岩，砂泥互層"></label>
           <label>色<input id="newColorValue" type="color" value="#d62728"></label>
           <button type="button" id="addColorDefinition">追加</button>
         </div>
@@ -289,11 +299,11 @@
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 <script src="app-v2-core.js"></script>
-<script src="app-v2-map.js"></script>
+<script src="app-v2-map.js?v=0271"></script>
 <script src="app-v2-lines.js"></script>
 <script src="app-v2-measure.js"></script>
 <script src="app-v2-import.js"></script>
 <script src="app-v2-export.js"></script>
-<script src="app-v2-project.js"></script>
+<script src="app-v2-project.js?v=0271"></script>
 </body>
 </html>
